@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+  <div class="card-body">
+    <h3>Welcome, {{ request.user.username }} ({{ request.user.role }})</h3>
+    <p>Select a module from the navigation bar.</p>
+  </div>
+</div>
+{% endblock %}

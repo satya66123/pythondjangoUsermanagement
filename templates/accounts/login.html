@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+
+    <div class="card shadow">
+      <div class="card-body">
+
+        <h3 class="text-center mb-3">Login</h3>
+
+        {% if error %}
+        <div class="alert alert-danger">Invalid username or password</div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="login" value="1">
+
+          <div class="mb-3">
+            <label>Username</label>
+            <input name="username" class="form-control">
+          </div>
+
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control">
+          </div>
+
+          <button class="btn btn-primary w-100">Login</button>
+        </form>
+
+        {% if show_first_user %}
+        <hr>
+        <h4>Create First User</h4>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="first_user">
+
+          {{ first_user_form.as_p }}
+
+          <button class="btn btn-success w-100 mt-2">Create Admin</button>
+        </form>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
